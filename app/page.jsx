@@ -14,6 +14,8 @@ export default function Home() {
             <p className="intro">Pers OS is built on Arch Linux for people who want to understand their system and shape it around the way they work.</p>
             <div className="actions">
               {releaseUrl ? <a className="button primary" href={releaseUrl}>Download</a> : <button className="button primary download-disabled" disabled>Download</button>}
+              <a className="button secondary" href="/features">Explore features</a>
+              <a className="button secondary" href="/about">About Pers OS</a>
             </div>
             {!releaseUrl && <p className="download-note">No public release available yet.</p>}
           </div>
