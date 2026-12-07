@@ -396,3 +396,18 @@ nav { gap: clamp(.65rem, 1.6vw, 1.5rem); font-size: .85rem; font-weight: 700; }
   .workspace-visual { grid-template-columns: minmax(0, 1fr); }
   .workspace-visual img { min-height: 0; height: auto; border-left: 0; border-top: 1px solid var(--line); }
 }
+
+/* A gentle double heartbeat for the open-source heading. */
+.oss-heart {
+  transform-origin: center;
+  animation: oss-heartbeat 2.4s ease-in-out infinite;
+}
+@keyframes oss-heartbeat {
+  0%, 42%, 100% { transform: scale(1) rotate(0deg); }
+  10% { transform: scale(1.19) rotate(-5deg); }
+  19% { transform: scale(1) rotate(0deg); }
+  28% { transform: scale(1.13) rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oss-heart { animation: none; }
+}
