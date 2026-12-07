@@ -17,7 +17,7 @@ export default function OpenSourcePage() {
       </div>
       <div className="release oss-project">
         <div><p className="eyebrow">Pers OS Projects</p><h2>Built with community in mind.</h2><p>The website uses the MIT License. The Pers OS operating system repository is currently private; access to its source and builds is limited to authorized collaborators.</p></div>
-        <div className="actions"><a className="button primary" href="https://github.com/PersOS-Projects/Website">Website source</a><a className="button secondary" href="/license">MIT License</a><a className="button secondary" href="/builds">Builds</a></div>
+        <div className="actions"><a className="button primary" href="/license">MIT License</a><a className="button secondary" href="/builds">Builds</a></div>
       </div>
     </section>
   );

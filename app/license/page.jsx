@@ -15,7 +15,7 @@ export default function LicensePage() {
       <div className="license-panel">
         <pre className="license-text">{license}</pre>
         <p className="section-intro">This license covers the website's original source code. The operating system, included packages, logos, and third-party assets may have their own licensing terms. The Pers OS repository is currently private.</p>
-        <div className="section-actions"><a className="button secondary" href="https://github.com/PersOS-Projects/Website/blob/main/LICENSE">View on GitHub ↗</a><a className="button secondary" href="/oss">Open source →</a></div>
+        <div className="section-actions"><a className="button secondary" href="/oss">Open source →</a></div>
       </div>
     </section>
   );
