@@ -1,14 +1,7 @@
 import { FeatureCards, FoundationCards, DownloadPanel, WorkspaceVisual } from "./sections";
+import TypeTitle from "./type-title";
 
 export const metadata = { alternates: { canonical: "/" } };
-
-function TypedWord({ text, start = 0 }) {
-  return (
-    <span className="typed-word">
-      {Array.from(text).map((letter, i) => <span className="typed-letter" key={i} style={{ "--letter-index": start + i }}>{letter}</span>)}
-    </span>
-  );
-}
 
 export default function Home() {
   return (
@@ -16,9 +9,7 @@ export default function Home() {
       <section className="hero shell" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow"><span /> An Arch Linux distribution</p>
-            <h1 id="hero-title" className="type-title" aria-label="Make Linux yours.">
-              <span aria-hidden="true"><TypedWord text="Make" />{" "}<TypedWord text="Linux" start={5} />{" "}<em><TypedWord text="yours." start={11} /></em></span>
-            </h1>
+            <TypeTitle />
             <p className="intro">Pers OS is built on Arch Linux for people who want to understand their system and shape it around the way they work.</p>
             <div className="actions">
               <a className="button primary" href="/download">Get Pers OS</a>
