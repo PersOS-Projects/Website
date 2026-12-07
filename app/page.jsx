@@ -38,6 +38,15 @@ export default function Home() {
             <figcaption>Pers OS desktop concept</figcaption>
           </figure>
         </section>
+      <section className="shell home-features" aria-labelledby="home-features-title">
+        <p className="eyebrow">Why Pers OS?</p>
+        <h2 id="home-features-title">Your system. Your choice.</h2>
+        <div className="home-feature-grid">
+          <article><span aria-hidden="true">◫</span><h3>Desktop freedom</h3><p>Choose from multiple desktop experiences and shape your workspace around you.</p></article>
+          <article><span aria-hidden="true">↻</span><h3>Rolling updates</h3><p>Built on Arch Linux, with packages that evolve continuously.</p></article>
+          <article><span aria-hidden="true">›_</span><h3>Make it personal</h3><p>Use the Arch ecosystem to install the tools you need and customize your system.</p></article>
+        </div>
+      </section>
     </>
   );
 }

@@ -274,3 +274,29 @@ img { max-width: 100%; }
   .clean-home { min-height: auto; }
   .build-cards { grid-template-columns: 1fr; }
 }
+
+/* A wider accent palette, with emerald reserved for the Pers OS identity. */
+:root { --blue: #8bc7ff; --violet: #c2b0ff; --amber: #ffce8b; }
+.pointer-glow { background-color: #0c1118; }
+.pointer-glow::before { background: radial-gradient(circle 420px at var(--glow-x) var(--glow-y), #2d7b8050, #263b6835 52%, transparent 100%); }
+.pointer-glow::after { background-image: linear-gradient(#83bafa4a 1px, transparent 1px), linear-gradient(90deg, #83bafa4a 1px, transparent 1px); }
+.type-title em .typed-letter:nth-child(4) { color: #8ad9ee; }
+.type-title em .typed-letter:nth-child(5) { color: #91c6fa; }
+.type-title em .typed-letter:nth-child(6) { color: #b7adff; }
+.header { border-color: #a7c7f43a; background: #101923ec; }
+.page-heading { background: radial-gradient(ellipse at 90% 15%,#705acf2d,transparent 62%), linear-gradient(135deg,#18263aef,#101920b5); }
+.cards article:nth-child(3n + 2) > span { color: var(--blue); background: #8bc7ff16; border-color: #8bc7ff45; }
+.cards article:nth-child(3n) > span { color: var(--violet); background: #c2b0ff16; border-color: #c2b0ff45; }
+.cards article:nth-child(3n + 2):hover { border-color: #8bc7ff80; }
+.cards article:nth-child(3n):hover { border-color: #c2b0ff80; }
+.clean-home { min-height: auto; padding-block: clamp(3rem, 7vw, 6rem); }
+.home-features { padding: .5rem 0 clamp(3rem, 6vw, 5rem); }
+.home-features h2 { margin: .55rem 0 1.4rem; font-size: clamp(1.9rem, 3.5vw, 3rem); }
+.home-feature-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .9rem; }
+.home-feature-grid article { min-width: 0; padding: 1.25rem 1.35rem; border: 1px solid #90b4d43a; border-radius: 14px; background: linear-gradient(145deg,#8bc7ff0c,transparent 70%),#121c28c2; backdrop-filter: blur(16px); }
+.home-feature-grid article > span { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; color: var(--blue); background: #8bc7ff15; border: 1px solid #8bc7ff35; font: 700 1.1rem ui-monospace,monospace; }
+.home-feature-grid article:nth-child(2) > span { color: var(--violet); background: #c2b0ff15; border-color: #c2b0ff35; }
+.home-feature-grid article:nth-child(3) > span { color: var(--amber); background: #ffce8b15; border-color: #ffce8b35; }
+.home-feature-grid h3 { margin: .85rem 0 .4rem; font-size: 1.22rem; }
+.home-feature-grid p { color: var(--muted); font-size: .88rem; line-height: 1.7; }
+@media (max-width: 760px) { .home-feature-grid { grid-template-columns: 1fr; } }
