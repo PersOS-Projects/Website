@@ -9,7 +9,7 @@ export const metadata = {
 export default function OpenSourcePage() {
   return (
     <section className="shell route-page">
-      <PageHeading eyebrow="Free software / Community" title={<>We <span className="oss-heart">❤️</span> Open Source.</>} description="Pers OS celebrates the projects, contributors, and communities that make Linux possible." />
+      <PageHeading eyebrow="Free software / Community" title={<><span className="oss-heart-phrase">We <span className="oss-heart oss-heart-mascot"><img src="/images/oss-heart-mascot.webp" width="480" height="480" alt="love" /></span></span>{" "}Open Source.</>} description="Pers OS celebrates the projects, contributors, and communities that make Linux possible." />
       <div className="cards resource-cards">
         <article><span aria-hidden="true">◇</span><h3>Arch Linux</h3><p>The foundation of Pers OS: a rolling-release distribution built around simplicity and flexibility.</p><a className="button secondary" href="https://archlinux.org/">Arch Linux ↗</a></article>
         <article><span aria-hidden="true">◫</span><h3>Linux kernel</h3><p>The open-source kernel powering the Linux ecosystem.</p><a className="button secondary" href="https://www.kernel.org/">Linux kernel ↗</a></article>
