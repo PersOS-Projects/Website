@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "bun --bun next dev",
-    "build": "bun --bun next build"
+    "build": "bun --bun next build",
+    "start": "bunx serve@14.2.8 out -l tcp://127.0.0.1:3000"
   },
   "dependencies": {
     "next": "^16.0.10",
