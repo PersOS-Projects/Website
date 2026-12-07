@@ -27,4 +27,8 @@ location / {
 error_page 404 /404.html;
 ```
 
-Routes: `/`, `/features`, `/about`, `/download`, and `/resources`. Unknown routes should respond with HTTP 404 and the exported `404.html` page.
+Routes: `/`, `/features`, `/about`, `/download`, `/resources`, `/license`, `/oss`, and `/builds`. Unknown routes should respond with HTTP 404 and the exported `404.html` page.
+
+## License
+
+The website source code is distributed under the MIT License. See [LICENSE](LICENSE). Third-party software and assets retain their own licenses.

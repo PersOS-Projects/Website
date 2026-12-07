@@ -258,3 +258,12 @@ nav a:not(.nav-button):hover::after, nav a:not(.nav-button):focus-visible::after
 .error-panel .intro { margin-inline: auto; }
 .error-panel .actions { justify-content: center; }
 @media (max-width: 760px) { .route-page { padding-block: 3rem; } .header .brand { margin-inline: .5rem; } }
+
+.license-panel { padding: clamp(1.25rem, 4vw, 3rem); max-width: 860px; margin-inline: auto; background: var(--glass); border: 1px solid var(--line); border-radius: 24px; backdrop-filter: blur(24px); box-shadow: 0 20px 50px #00000036; }
+.license-text { margin: 0 0 2rem; white-space: pre-wrap; overflow-wrap: anywhere; font: .9rem/1.8 ui-monospace, monospace; color: var(--ink); }
+.license-panel .section-intro { max-width: none; }
+.oss-heart { display: inline-block; font-size: .75em; vertical-align: .06em; filter: drop-shadow(0 0 18px #ff5b6855); }
+.oss-project { margin-top: 2rem; }
+.oss-project .actions { margin-top: 0; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem 1.5rem; }
+@media (max-width: 1000px) { .header { flex-wrap: wrap; justify-content: center; } .header nav { justify-content: center; gap: .6rem 1rem; } html { scroll-padding-top: 165px; } }

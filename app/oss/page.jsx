@@ -1,0 +1,24 @@
+import { PageHeading } from "../sections";
+
+export const metadata = {
+  title: "Open Source — Pers OS",
+  description: "We ❤️ Open Source. Learn about the open-source projects behind Pers OS.",
+  alternates: { canonical: "/oss" }
+};
+
+export default function OpenSourcePage() {
+  return (
+    <section className="shell route-page">
+      <PageHeading eyebrow="Free software / Community" title={<>We <span className="oss-heart">❤️</span> Open Source.</>} description="Pers OS celebrates the projects, contributors, and communities that make Linux possible." />
+      <div className="cards resource-cards">
+        <article><span aria-hidden="true">◇</span><h3>Arch Linux</h3><p>The foundation of Pers OS: a rolling-release distribution built around simplicity and flexibility.</p><a className="button secondary" href="https://archlinux.org/">Arch Linux ↗</a></article>
+        <article><span aria-hidden="true">◫</span><h3>Linux kernel</h3><p>The open-source kernel powering the Linux ecosystem.</p><a className="button secondary" href="https://www.kernel.org/">Linux kernel ↗</a></article>
+        <article><span aria-hidden="true">›_</span><h3>Hyprland</h3><p>A dynamic Wayland compositor and an inspiration for our website's design.</p><a className="button secondary" href="https://hypr.land/">Hyprland ↗</a></article>
+      </div>
+      <div className="release oss-project">
+        <div><p className="eyebrow">Pers OS Projects</p><h2>Built with community in mind.</h2><p>The website uses the MIT License. The Pers OS operating system repository is currently private; access to its source and builds is limited to authorized collaborators.</p></div>
+        <div className="actions"><a className="button primary" href="https://github.com/PersOS-Projects/Website">Website source</a><a className="button secondary" href="/license">MIT License</a><a className="button secondary" href="/builds">Builds</a></div>
+      </div>
+    </section>
+  );
+}
