@@ -1,3 +1,19 @@
+/* Self-hosted variable fonts, distributed under SIL OFL 1.1. */
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --bg: #090e10;
@@ -7,7 +23,8 @@
   --line: #86d6bc38;
   --glass: #0c1719b0;
   --radius: 22px;
-  font-family: Geist, Inter, system-ui, sans-serif;
+  font-family: Manrope, system-ui, sans-serif;
+  --display-font: "Space Grotesk", Manrope, system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }
@@ -267,3 +284,86 @@ nav a:not(.nav-button):hover::after, nav a:not(.nav-button):focus-visible::after
 .oss-project .actions { margin-top: 0; }
 .footer-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem 1.5rem; }
 @media (max-width: 1000px) { .header { flex-wrap: wrap; justify-content: center; } .header nav { justify-content: center; gap: .6rem 1rem; } html { scroll-padding-top: 165px; } }
+
+/* Pers OS visual system: precise type, restrained emerald light, glass surfaces. */
+body { font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .brand, .error-code { font-family: var(--display-font); }
+h1 { font-weight: 700; letter-spacing: -.075em; }
+h2 { font-weight: 650; letter-spacing: -.055em; }
+h3 { font-weight: 650; letter-spacing: -.035em; }
+p { line-height: 1.8; }
+.header {
+  width: min(1240px, calc(100% - 48px));
+  min-height: 72px;
+  padding: .8rem 1rem .8rem 1.35rem;
+  background: linear-gradient(125deg, #c0ffe313, #b6f9dc05), #0a1618d9;
+  border-color: #9ff7d13d;
+  border-radius: 20px;
+}
+.brand { font-size: 1.45rem; font-weight: 700; letter-spacing: -.055em; }
+nav { gap: clamp(.65rem, 1.6vw, 1.5rem); font-size: .85rem; font-weight: 700; }
+.nav-button { padding: .7rem 1rem; border-radius: 11px; }
+.hero { padding-top: clamp(4.5rem, 9vw, 8.5rem); }
+.hero-copy h1 { font-size: clamp(3.2rem, 7.8vw, 7.8rem); line-height: .96; margin-block: 1.65rem; }
+.hero-copy h1 em { background-image: linear-gradient(108deg, #dcffe8 0%, #83e9b5 45%, #48baa4 100%); }
+.hero .intro { max-width: 57ch; line-height: 1.85; font-size: clamp(1rem, 1.6vw, 1.16rem); }
+.eyebrow { letter-spacing: .16em; font-size: .72rem; }
+.hero .eyebrow { background: linear-gradient(135deg, #8affc317, #89ffc606); padding: .52rem .9rem; }
+.button { font-weight: 750; padding: .85rem 1.35rem; min-height: 54px; border-radius: 12px; }
+.primary { background: linear-gradient(125deg, #bdffda, #70e9ae); box-shadow: inset 0 1px #fff9, 0 8px 26px #70e9ae30; }
+.secondary { background: linear-gradient(145deg, #d6ffe910, #d6ffe904); border-color: #b6f9dc44; }
+.showcase { width: min(100%, 1120px); }
+.art { border: 1px solid #afffda69; border-radius: 22px; box-shadow: 0 30px 90px #0009, 0 0 45px #71e9ac16, inset 0 1px #dcffe955; }
+.showcase figcaption { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.section { padding-block: clamp(4rem, 7.5vw, 6.8rem); }
+.cards { gap: 1.35rem; }
+.cards article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 244px;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border-radius: 20px;
+  isolation: isolate;
+  background: linear-gradient(145deg, #bdffe315, #b6f9dc03 60%), #0b171ac2;
+  border-color: #9cf2d53b;
+}
+.cards article::after { width: 230px; height: 230px; right: -85px; top: -85px; background: radial-gradient(circle, #79f1b322, transparent 70%); }
+.cards article:hover { border-color: #9cf2d58c; transform: translateY(-5px); }
+.cards article > span {
+  width: 3.25rem;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #97ecc22b, #97ecc208);
+}
+.cards article h3 { font-size: 1.5rem; margin-top: 1.4rem; }
+.cards article p { font-size: .95rem; line-height: 1.8; }
+.resource-cards article .button { margin-top: auto; padding-block: .7rem; }
+.resource-cards article p { margin-bottom: 1.5rem; }
+.release { border-radius: 24px; padding: clamp(1.6rem, 5vw, 3.5rem); border-color: #9cf2d54a; }
+.release > div { min-width: 0; }
+.release-status { display: inline-flex; align-items: center; gap: .5rem; }
+.release-status::before { content: ""; width: .45rem; height: .45rem; background: #d7bc7b; border-radius: 50%; }
+.page-heading h1 { font-size: clamp(3.2rem, 7vw, 6.5rem); letter-spacing: -.07em; }
+.page-heading .intro { font-size: 1.08rem; }
+.route-page > .cards { margin-top: 0; }
+.route-page > .release + .cards { margin-top: 1.35rem; }
+.footer { min-height: 110px; gap: 1.25rem 2rem; }
+.footer-links { font-weight: 650; }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .header { width: min(100% - 24px, 560px); padding: .8rem .7rem; }
+  nav { gap: .45rem .8rem; font-size: .81rem; }
+  .hero { padding-top: 3.8rem; }
+  .hero-copy h1 { font-size: clamp(3rem, 11vw, 5.3rem); }
+  .cards article { min-height: auto; }
+  .footer { flex-direction: column; justify-content: center; padding-block: 1.5rem; }
+  .footer-links { gap: .6rem 1rem; }
+}
+@media (max-width: 420px) {
+  html { scroll-padding-top: 200px; }
+  .hero-copy h1 { font-size: clamp(2.6rem, 11vw, 3.6rem); }
+  .page-heading h1 { font-size: clamp(2.7rem, 11vw, 3.8rem); }
+}
