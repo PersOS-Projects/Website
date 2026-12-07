@@ -1,11 +1,11 @@
 :root {
   color-scheme: dark;
-  --bg: #07100e;
+  --bg: #090e10;
   --ink: #edf9f3;
   --muted: #abc0b8;
   --accent: #85f9b5;
-  --line: #b6f9dc26;
-  --glass: #10251f9c;
+  --line: #86d6bc38;
+  --glass: #0c1719b0;
   --radius: 22px;
   font-family: Geist, Inter, system-ui, sans-serif;
 }
@@ -24,10 +24,10 @@ body::before {
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 18% 0%, #1a594650, transparent 53%),
-    radial-gradient(ellipse at 94% 24%, #327a4250, transparent 48%),
-    radial-gradient(ellipse at 40% 90%, #164b3c58, transparent 60%),
-    linear-gradient(142deg, #0b1915, #070c0d 55%, #101e17);
+    radial-gradient(ellipse 32rem 24rem at 10% 27%, #127b633d, transparent 72%),
+    radial-gradient(ellipse 22rem 18rem at 12% 34%, #159c6640, transparent 70%),
+    radial-gradient(ellipse 36rem 30rem at 95% 66%, #124b3f42, transparent 75%),
+    #090e10;
 }
 body::after {
   content: "";
@@ -35,9 +35,14 @@ body::after {
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(120deg, transparent 30%, #9bf5b107 30.1%, transparent 30.3%), linear-gradient(150deg, transparent 68%, #9bf5b10a 68.1%, transparent 68.3%);
-  background-size: 360px 360px, 480px 480px;
-  mask-image: linear-gradient(#000, transparent 90%);
+  background-image:
+    linear-gradient(to right, #3c9c9433 1px, transparent 1px),
+    linear-gradient(to bottom, #3c9c9433 1px, transparent 1px),
+    linear-gradient(to right, #164c4729 1px, transparent 1px),
+    linear-gradient(to bottom, #164c4729 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-position: center center;
+  mask-image: radial-gradient(ellipse at 12% 32%, #000 8%, #0009 52%, #0005 100%);
 }
 a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
@@ -51,7 +56,7 @@ h1, h2, h3 { margin: 0; }
 .header, .cards article, .release, .resources {
   border: 1px solid var(--line);
   background: linear-gradient(135deg, #ddfff013, #d6ffe905 55%), var(--glass);
-  box-shadow: inset 0 1px #effff516, 0 20px 50px #00000036;
+  box-shadow: inset 0 1px #effff516, 0 0 0 1px #0e282866, 0 20px 50px #00000036;
   backdrop-filter: blur(24px) saturate(135%);
 }
 .header, .footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -76,12 +81,14 @@ nav a:hover, .footer a:hover, .resources a:hover { color: var(--accent); }
 
 .hero { display: grid; justify-items: center; padding-block: clamp(4.5rem, 8vw, 7rem) 2rem; }
 .hero-copy { text-align: center; animation: appear .7s both; }
-.hero .intro { max-width: 57ch; margin-inline: auto; }
+.hero-copy h1 { color: #f7fbfa; text-shadow: 0 3px 28px #0006; }
+.hero-copy h1 em { text-shadow: none; }
+.hero .intro { max-width: 61ch; margin-inline: auto; color: #c2d0cf; font-size: clamp(1rem, 1.65vw, 1.2rem); }
 .hero .actions { justify-content: center; }
 .eyebrow { color: #9af9c8; font: 600 .78rem/1.5 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .14em; }
 .hero .eyebrow { display: inline-flex; align-items: center; padding: .46rem .85rem; border: 1px solid #96ffcc35; border-radius: 999px; background: #8affa710; }
 .eyebrow span { display: inline-block; width: .44rem; height: .44rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px #85f9b5; margin-right: .55rem; }
-h1 { margin-block: 1.4rem; font-size: clamp(3.7rem, 9.2vw, 8.3rem); font-weight: 800; line-height: .96; letter-spacing: -.085em; text-wrap: balance; }
+h1 { margin-block: 1.4rem; font-size: clamp(3.7rem, 7vw, 6.8rem); font-weight: 780; line-height: 1.04; letter-spacing: -.055em; text-wrap: balance; }
 h1 em { background: linear-gradient(110deg, #d6ffe6 0%, #86f3b2 43%, #4dcabb 100%); background-clip: text; color: transparent; padding-inline-end: .075em; font-style: normal; }
 .intro, .section-intro, .release p:last-child { max-width: 56ch; color: var(--muted); font-size: 1.08rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
@@ -115,9 +122,10 @@ h1 em { background: linear-gradient(110deg, #d6ffe6 0%, #86f3b2 43%, #4dcabb 100
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -10%;
-  background: repeating-linear-gradient(124deg, transparent 0 9%, #9df9c30c 9.1% 9.25%, transparent 9.4% 14%);
-  transform: skewY(-6deg);
+  inset: 0;
+  background-image: linear-gradient(to right, #97ecc22b 1px, transparent 1px), linear-gradient(to bottom, #97ecc22b 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse, #000 20%, #0005 100%);
 }
 .art::after {
   content: "";
@@ -153,7 +161,7 @@ h1 em { background: linear-gradient(110deg, #d6ffe6 0%, #86f3b2 43%, #4dcabb 100
 .terminal p { line-height: 1.65; overflow-wrap: anywhere; }
 .terminal span { color: var(--accent); }
 
-.band { border-block: 1px solid #b6f9dc1c; background: #c6ffe005; }
+.band { border-block: 1px solid #86d6bc38; background: radial-gradient(ellipse at 10% 50%, #147c6020, transparent 58%); }
 .section { padding-block: clamp(3.8rem, 7vw, 6.5rem); }
 #features h2 { text-align: center; }
 h2 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -.065em; margin-block: .6rem 1rem; text-wrap: balance; }
