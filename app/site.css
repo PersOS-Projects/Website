@@ -367,3 +367,32 @@ nav { gap: clamp(.65rem, 1.6vw, 1.5rem); font-size: .85rem; font-weight: 700; }
   .hero-copy h1 { font-size: clamp(2.6rem, 11vw, 3.6rem); }
   .page-heading h1 { font-size: clamp(2.7rem, 11vw, 3.8rem); }
 }
+
+/* Original, locally hosted Pers OS concept artwork. */
+.art {
+  background: linear-gradient(180deg, #04151236, #07120f0d 55%, #04151245), url("/images/pers-wallpaper.webp") center / cover no-repeat, #071b17;
+}
+.art::before { opacity: .42; }
+.art::after { opacity: .25; }
+.orbit { opacity: .38; }
+.workspace-visual {
+  margin: 2rem 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #b6f9dc10, transparent 70%), var(--glass);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 20px 50px #00000036;
+}
+.workspace-copy { padding: clamp(1.5rem, 3.5vw, 3rem); }
+.workspace-copy h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); margin-block: .85rem 1rem; }
+.workspace-copy > p:not(.eyebrow) { color: var(--muted); line-height: 1.8; max-width: 38ch; }
+.workspace-copy > p.concept-caption { color: var(--muted); font-size: .73rem; margin-top: 1.4rem; }
+.workspace-visual img { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: cover; border-left: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .workspace-visual { grid-template-columns: minmax(0, 1fr); }
+  .workspace-visual img { min-height: 0; height: auto; border-left: 0; border-top: 1px solid var(--line); }
+}

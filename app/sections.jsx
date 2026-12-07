@@ -64,3 +64,17 @@ export function PageHeading({ eyebrow, title, description }) {
     </div>
   );
 }
+
+export function WorkspaceVisual() {
+  return (
+    <section className="workspace-visual">
+      <div className="workspace-copy">
+        <p className="eyebrow">Your workspace</p>
+        <h2>Designed around you.</h2>
+        <p>Make your desktop your own, from the tools you use to the way your windows and applications feel.</p>
+        <p className="concept-caption">Concept artwork illustrating a Linux desktop experience.</p>
+      </div>
+      <img src="/images/pers-workspace.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Concept illustration of emerald glass Linux desktop windows floating around a terminal." />
+    </section>
+  );
+}

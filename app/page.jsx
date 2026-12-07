@@ -1,4 +1,4 @@
-import { FeatureCards, FoundationCards, DownloadPanel } from "./sections";
+import { FeatureCards, FoundationCards, DownloadPanel, WorkspaceVisual } from "./sections";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -37,6 +37,7 @@ export default function Home() {
       <section id="features" className="shell section" aria-labelledby="features-title">
         <h2 id="features-title">Pers OS features</h2>
         <FeatureCards />
+        <WorkspaceVisual />
         <div className="section-actions"><a className="button secondary" href="/features">Explore features →</a></div>
       </section>
       <section className="band">
