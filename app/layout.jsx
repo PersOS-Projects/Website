@@ -1,4 +1,5 @@
 import "./site.css";
+import PointerGlow from "./pointer-glow";
 
 export const metadata = {
   metadataBase: new URL("https://persos.top"),
@@ -9,5 +10,5 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><PointerGlow />{children}</body></html>;
 }
