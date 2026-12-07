@@ -333,3 +333,7 @@ img { max-width: 100%; }
   .site-frame[lang="fa"] .workspace-visual img { border-right: 0; }
   .site-frame[lang="fa"] .hero-copy h1 { font-size: clamp(2.4rem, 8vw, 3.8rem); }
 }
+
+/* Real SVG artwork replaces text glyphs, identical in LTR and RTL. */
+.card-icon { direction: ltr; flex: none; }
+.card-icon img { display: block; width: 23px; height: 23px; object-fit: contain; }

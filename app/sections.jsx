@@ -2,17 +2,17 @@ export function FeatureCards() {
   return (
     <div className="cards feature-cards">
             <article>
-              <span aria-hidden="true">›_</span>
+              <span className="card-icon" aria-hidden="true"><img src="/icons/terminal.svg" width="24" height="24" alt="" /></span>
               <h3>Power</h3>
               <p>Shape your system around your workflow. Choose the desktop, tools, and packages you want from the Arch ecosystem.</p>
             </article>
             <article>
-              <span aria-hidden="true">◇</span>
+              <span className="card-icon" aria-hidden="true"><img src="/icons/shield.svg" width="24" height="24" alt="" /></span>
               <h3>Security</h3>
               <p>Use Pacman to verify package signatures and install available security fixes through regular system updates.</p>
             </article>
             <article>
-              <span aria-hidden="true">ϟ</span>
+              <span className="card-icon" aria-hidden="true"><img src="/icons/speed.svg" width="24" height="24" alt="" /></span>
               <h3>Fast</h3>
               <p>Keep your setup lean by choosing a lightweight desktop and running only the services you need.</p>
             </article>
@@ -23,9 +23,9 @@ export function FeatureCards() {
 export function FoundationCards() {
   return (
     <div className="cards">
-              <article><span aria-hidden="true">◫</span><h3>Rolling releases</h3><p>Arch publishes updates continuously, so packages move forward without a major-version upgrade cycle.</p></article>
-              <article><span aria-hidden="true">›_</span><h3>Pacman</h3><p>Arch’s package manager installs, removes, and updates software from the command line.</p></article>
-              <article><span aria-hidden="true">≡</span><h3>ArchWiki</h3><p>Read practical documentation on hardware, networking, desktop environments, and Linux administration.</p></article>
+              <article><span className="card-icon" aria-hidden="true"><img src="/icons/refresh.svg" width="24" height="24" alt="" /></span><h3>Rolling releases</h3><p>Arch publishes updates continuously, so packages move forward without a major-version upgrade cycle.</p></article>
+              <article><span className="card-icon" aria-hidden="true"><img src="/icons/package.svg" width="24" height="24" alt="" /></span><h3>Pacman</h3><p>Arch’s package manager installs, removes, and updates software from the command line.</p></article>
+              <article><span className="card-icon" aria-hidden="true"><img src="/icons/book.svg" width="24" height="24" alt="" /></span><h3>ArchWiki</h3><p>Read practical documentation on hardware, networking, desktop environments, and Linux administration.</p></article>
             </div>
   );
 }
@@ -33,9 +33,9 @@ export function FoundationCards() {
 export function ResourceLinks() {
   return (
     <div className="cards resource-cards">
-      <article><span aria-hidden="true">≡</span><h3>ArchWiki</h3><p>Guides, troubleshooting, and documentation for the Arch Linux ecosystem.</p><a className="button secondary" href="https://wiki.archlinux.org/">Open ArchWiki ↗</a></article>
-      <article><span aria-hidden="true">◫</span><h3>Arch packages</h3><p>Find packages, versions, dependencies, and maintainers in the official repositories.</p><a className="button secondary" href="https://archlinux.org/packages/">Search packages ↗</a></article>
-      <article><span aria-hidden="true">◇</span><h3>Pers OS on GitHub</h3><p>Explore the project and its source code.</p><a className="button secondary" href="https://github.com/PersOS-Projects">View GitHub ↗</a></article>
+      <article><span className="card-icon" aria-hidden="true"><img src="/icons/book.svg" width="24" height="24" alt="" /></span><h3>ArchWiki</h3><p>Guides, troubleshooting, and documentation for the Arch Linux ecosystem.</p><a className="button secondary" href="https://wiki.archlinux.org/">Open ArchWiki ↗</a></article>
+      <article><span className="card-icon" aria-hidden="true"><img src="/icons/package.svg" width="24" height="24" alt="" /></span><h3>Arch packages</h3><p>Find packages, versions, dependencies, and maintainers in the official repositories.</p><a className="button secondary" href="https://archlinux.org/packages/">Search packages ↗</a></article>
+      <article><span className="card-icon" aria-hidden="true"><img src="/icons/repository.svg" width="24" height="24" alt="" /></span><h3>Pers OS on GitHub</h3><p>Explore the project and its source code.</p><a className="button secondary" href="https://github.com/PersOS-Projects">View GitHub ↗</a></article>
     </div>
   );
 }
