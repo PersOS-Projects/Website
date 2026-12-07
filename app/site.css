@@ -262,3 +262,15 @@ img { max-width: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Minimal home: one headline, one download action, one desktop visual. */
+.clean-home { min-height: calc(100svh - 180px); padding-block: clamp(2.5rem, 6vw, 5rem); }
+.download-disabled { cursor: not-allowed; opacity: .48; font-family: inherit; }
+.download-disabled:hover { transform: none; box-shadow: none; }
+.download-disabled::after { display: none; }
+.download-note { color: var(--muted); font-size: .79rem; margin-top: .75rem; }
+.build-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .clean-home { min-height: auto; }
+  .build-cards { grid-template-columns: 1fr; }
+}

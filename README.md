@@ -16,6 +16,8 @@ bun run start
 
 Open http://localhost:3000. Internal links are root-relative, so the same site works on any host or port.
 
+Set `NEXT_PUBLIC_PERSOS_RELEASE_URL` to a public release or ISO URL before building to enable the single Download button on the homepage. If it is unset, the button is disabled.
+
 ## Static deployment
 
 The production build exports to `out/`. Deploy that directory with clean URLs and a custom 404 page. For example, on Nginx use these directives within the site's server configuration:
@@ -27,7 +29,7 @@ location / {
 error_page 404 /404.html;
 ```
 
-Routes: `/`, `/features`, `/about`, `/download`, `/resources`, `/license`, `/oss`, and `/builds`. Unknown routes should respond with HTTP 404 and the exported `404.html` page.
+Routes: `/`, `/features`, `/about`, `/resources`, `/license`, `/oss`, and `/builds`. Unknown routes should respond with HTTP 404 and the exported `404.html` page.
 
 ## Vercel bot protection
 

@@ -1,5 +1,3 @@
-const releaseUrl = process.env.NEXT_PUBLIC_PERSOS_RELEASE_URL;
-
 export function FeatureCards() {
   return (
     <div className="cards feature-cards">
@@ -29,19 +27,6 @@ export function FoundationCards() {
               <article><span aria-hidden="true">›_</span><h3>Pacman</h3><p>Arch’s package manager installs, removes, and updates software from the command line.</p></article>
               <article><span aria-hidden="true">≡</span><h3>ArchWiki</h3><p>Read practical documentation on hardware, networking, desktop environments, and Linux administration.</p></article>
             </div>
-  );
-}
-
-export function DownloadPanel() {
-  return (
-    <div className="release">
-            <div>
-              <p className="eyebrow">Releases</p>
-              <h2>Get Pers OS.</h2>
-              <p>{releaseUrl ? "Find the latest Pers OS release and its installation information." : "There’s no Pers OS download listed here yet. Check this page for release and installation information."}</p>
-            </div>
-            {releaseUrl ? <a className="button primary" href={releaseUrl}>View releases</a> : <span className="release-status">Download unavailable</span>}
-          </div>
   );
 }
 
