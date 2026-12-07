@@ -29,18 +29,23 @@ error_page 404 /404.html;
 
 Routes: `/`, `/features`, `/about`, `/download`, `/resources`, `/license`, `/oss`, and `/builds`. Unknown routes should respond with HTTP 404 and the exported `404.html` page.
 
-## Apache + Anubis (optional)
+## Vercel bot protection
 
-A reverse-proxy example is available in [deploy/apache/persos.conf](deploy/apache/persos.conf), with the matching [Anubis environment](deploy/apache/anubis.env.example). It is designed for an Apache 2.4 host, not Cloudflare Pages.
+Pers OS uses a static Next.js export and can be deployed on Vercel. Apache and the native Anubis reverse proxy are not needed.
 
-1. Build the site and deploy its `out/` folder to `/var/www/persos.top/out`.
-2. Install Anubis on the same host and set its bind address to `127.0.0.1:9000` and target to `http://127.0.0.1:3001`.
-3. Ensure Apache has the required modules, listens on ports 80 and 443, and has valid Let's Encrypt certificate files for `persos.top`. Install the example into the appropriate Apache configuration directory, replacing any conflicting virtual host or duplicate 3001 listener.
-4. Run `apachectl configtest` before reloading Apache. Test the HTTPS site, a clean URL such as `/download`, and an unknown URL (HTTP 404).
+To enable a managed browser challenge before requests reach the website:
 
-Only ports 80 and 443 should be public. If Cloudflare proxies the domain, configure Apache's trusted proxy IP handling according to Cloudflare's official IP ranges before using the forwarded client IP for bot filtering. Do not trust arbitrary client-provided IP headers.
+1. Open the Pers OS project in the Vercel dashboard.
+2. Select Firewall → Configure.
+3. Under Bot Management, open Bot Protection.
+4. Start with Log to observe legitimate traffic. When ready, switch to Challenge.
+5. Review and publish the firewall changes.
 
-See the [official Anubis Apache guide](https://anubis.techaro.lol/docs/admin/environments/apache/) for installation details.
+This protection is managed by Vercel at its edge, so it covers the deployed pages and assets without changing the app or requiring a redeployment. It cannot be enabled by a client-side CAPTCHA or merely committing a file.
+
+If another CDN or proxy is in front of Vercel, verify that Bot Protection can see the required client signals before enabling Challenge.
+
+See [Vercel Bot Management](https://vercel.com/docs/bot-management) and [Firewall custom rules](https://vercel.com/docs/vercel-firewall/vercel-waf/custom-rules).
 
 ## License
 
