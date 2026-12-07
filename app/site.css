@@ -17,31 +17,8 @@ body {
   background: var(--bg);
   isolation: isolate;
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 36rem 30rem at 95% 66%, #124b3f20, transparent 75%),
-    #090e10;
-}
-body::after {
-  content: "";
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, #3c9c9433 1px, transparent 1px),
-    linear-gradient(to bottom, #3c9c9433 1px, transparent 1px),
-    linear-gradient(to right, #164c4729 1px, transparent 1px),
-    linear-gradient(to bottom, #164c4729 1px, transparent 1px);
-  background-size: 30px 30px;
-  background-position: center center;
-  opacity: .48;
-}
+/* Keep the interactive background below all real content, without negative z-index. */
+body > main, body > footer { position: relative; z-index: 1; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 ::selection { color: #071813; background: var(--accent); }
@@ -214,32 +191,42 @@ h3 { font-size: 1.35rem; margin-block: 1.15rem .55rem; letter-spacing: -.035em; 
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* A fixed spotlight lights the same grid underneath the whole page. */
+/* The grid remains visible everywhere, and the cursor controls the light. */
 .pointer-glow {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity .55s ease;
+  overflow: hidden;
   --glow-x: 50vw;
-  --glow-y: 40vh;
+  --glow-y: 28vh;
+  background-color: #090e10;
+  background-image:
+    linear-gradient(to right, #24655e55 1px, transparent 1px),
+    linear-gradient(to bottom, #24655e55 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-position: center center;
 }
-.pointer-glow[data-active] { opacity: 1; }
 .pointer-glow::before,
 .pointer-glow::after {
   content: "";
   position: absolute;
   inset: 0;
+  pointer-events: none;
+  opacity: .65;
+  transition: opacity .4s ease;
 }
+.pointer-glow[data-active]::before,
+.pointer-glow[data-active]::after { opacity: 1; }
 .pointer-glow::before {
-  background: radial-gradient(circle 330px at var(--glow-x) var(--glow-y), #159b7454, #127c5530 42%, transparent 100%);
+  background: radial-gradient(circle 360px at var(--glow-x) var(--glow-y), #159b7466 0%, #127c5544 35%, transparent 100%);
 }
 .pointer-glow::after {
-  background-image: linear-gradient(to right, #48d5aa80 1px, transparent 1px), linear-gradient(to bottom, #48d5aa80 1px, transparent 1px);
+  background-image: linear-gradient(to right, #58dfb175 1px, transparent 1px), linear-gradient(to bottom, #58dfb175 1px, transparent 1px);
   background-size: 30px 30px;
   background-position: center center;
-  mask-image: radial-gradient(circle 350px at var(--glow-x) var(--glow-y), #000a, transparent 100%);
+  mask-image: radial-gradient(circle 360px at var(--glow-x) var(--glow-y), #000, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle 360px at var(--glow-x) var(--glow-y), #000, transparent 100%);
 }
 .brand .mark { transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
 .brand:hover .mark { transform: translateY(-2px) rotate(-7deg); }
@@ -251,7 +238,6 @@ nav a:not(.nav-button):hover::after, nav a:not(.nav-button):focus-visible::after
 .primary:hover::after { transform: translate(3px, -3px); }
 .cards article > span { transition: transform .45s cubic-bezier(.16, 1, .3, 1), box-shadow .35s ease; }
 .cards article:hover > span { transform: translateY(-3px) rotate(-5deg); box-shadow: 0 0 20px #85f9b52b; }
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .pointer-glow { display: none; }
-  body::before { background: radial-gradient(ellipse 28rem 24rem at 15% 30%, #127b633d, transparent 75%), #090e10; }
+@media (prefers-reduced-motion: reduce) {
+  .pointer-glow::before, .pointer-glow::after { transition: none; }
 }

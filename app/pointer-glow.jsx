@@ -8,7 +8,6 @@ export default function PointerGlow() {
   useEffect(() => {
     const layer = glow.current;
     if (!layer) return;
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let x = 0, y = 0, targetX = 0, targetY = 0;
@@ -40,7 +39,7 @@ export default function PointerGlow() {
     }
 
     function move(event) {
-      if (!finePointer.matches || reducedMotion.matches || event.pointerType === "touch") return;
+      if (event.pointerType === "touch") return;
       targetX = event.clientX;
       targetY = event.clientY;
       if (!active) {
@@ -51,21 +50,29 @@ export default function PointerGlow() {
         layer.dataset.active = "true";
         active = true;
       }
-      if (!frame) frame = requestAnimationFrame(tick);
+      if (reducedMotion.matches) {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        lastTime = 0;
+        x = targetX;
+        y = targetY;
+        layer.style.setProperty("--glow-x", x + "px");
+        layer.style.setProperty("--glow-y", y + "px");
+      } else if (!frame) frame = requestAnimationFrame(tick);
     }
 
     window.addEventListener("pointermove", move, { passive: true });
+    if (!("PointerEvent" in window)) window.addEventListener("mousemove", move, { passive: true });
     document.documentElement.addEventListener("pointerleave", hide);
     window.addEventListener("blur", hide);
-    finePointer.addEventListener("change", hide);
     reducedMotion.addEventListener("change", hide);
 
     return () => {
       hide();
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("mousemove", move);
       document.documentElement.removeEventListener("pointerleave", hide);
       window.removeEventListener("blur", hide);
-      finePointer.removeEventListener("change", hide);
       reducedMotion.removeEventListener("change", hide);
     };
   }, []);
