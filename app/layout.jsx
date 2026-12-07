@@ -33,7 +33,7 @@ export default function Layout({ children }) {
         <main id="main">{children}</main>
         <footer className="shell footer">
           <Brand />
-          <div className="footer-links"><a href="/license">MIT License</a><a href="/oss">Open Source</a><a href="/builds">Builds</a><a href="#top">Back to top ↑</a></div>
+          <div className="footer-links"><a href="/features">Features</a><a href="/license">MIT License</a><a href="/oss">Open Source</a><a href="/builds">Builds</a><a href="#top">Back to top ↑</a></div>
         </footer>
         <img className="corner-mascot" src="/images/pers-corner-mascot.webp" width="560" height="840" alt="" aria-hidden="true" decoding="async" />
       </body>

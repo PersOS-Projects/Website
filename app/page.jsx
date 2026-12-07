@@ -34,16 +34,21 @@ export default function Home() {
             </div>
             <figcaption>Pers OS desktop concept</figcaption>
           </figure>
+          <div className="hero-strip" aria-label="Pers OS overview">
+            <div><span>Foundation</span><strong>Arch Linux</strong></div>
+            <div><span>Update model</span><strong>Rolling release</strong></div>
+            <div><span>Package ecosystem</span><strong>Pacman</strong></div>
+          </div>
         </section>
       <section id="features" className="shell section" aria-labelledby="features-title">
-        <h2 id="features-title">Pers OS features</h2>
+        <div className="section-header"><div><p className="eyebrow">01 / The experience</p><h2 id="features-title">Built for your workflow.</h2></div><p className="section-intro">The freedom to create a desktop that works the way you do.</p></div>
         <FeatureCards />
         <WorkspaceVisual />
         <div className="section-actions"><a className="button secondary" href="/features">Explore features →</a></div>
       </section>
       <section className="band">
         <div className="shell section">
-          <p className="eyebrow">The foundation</p>
+          <p className="eyebrow">02 / The foundation</p>
           <h2>Start with Arch.</h2>
           <p className="section-intro">Pers OS builds on Arch Linux. If you’re new to Arch, these are the ideas and tools you’ll see throughout its ecosystem.</p>
           <FoundationCards />
@@ -55,7 +60,7 @@ export default function Home() {
         <div className="section-actions"><a className="button secondary" href="/download">Download page →</a></div>
       </section>
       <section className="shell resources">
-        <h2>Arch Linux resources</h2>
+        <div><p className="eyebrow">03 / Learn more</p><h2>Arch Linux resources</h2></div>
         <a href="/resources">Explore resources →</a>
       </section>
     </>
