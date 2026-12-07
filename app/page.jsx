@@ -1,6 +1,6 @@
 import TypeTitle from "./type-title";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = { alternates: { canonical: "/en", languages: { en: "/en", fa: "/fa", "x-default": "/en" } } };
 
 const releaseUrl = process.env.NEXT_PUBLIC_PERSOS_RELEASE_URL;
 
@@ -14,8 +14,8 @@ export default function Home() {
             <p className="intro">Pers OS is built on Arch Linux for people who want to understand their system and shape it around the way they work.</p>
             <div className="actions">
               {releaseUrl ? <a className="button primary" href={releaseUrl}>Download</a> : <button className="button primary download-disabled" disabled>Download</button>}
-              <a className="button secondary" href="/features">Explore features</a>
-              <a className="button secondary" href="/about">About Pers OS</a>
+              <a className="button secondary" href="/en/features">Explore features</a>
+              <a className="button secondary" href="/en/about">About Pers OS</a>
             </div>
             {!releaseUrl && <p className="download-note">No public release available yet.</p>}
           </div>

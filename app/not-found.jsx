@@ -6,7 +6,7 @@ export default function NotFound() {
         <p className="error-code" aria-hidden="true">404</p>
         <h1>Page not found.</h1>
         <p className="intro">The page you're looking for doesn't exist or may have moved.</p>
-        <div className="actions"><a className="button primary" href="/">Back to home</a></div>
+        <div className="actions"><a className="button primary" href="/en">Back to home</a></div>
       </div>
     </section>
   );

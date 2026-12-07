@@ -29,7 +29,7 @@ location / {
 error_page 404 /404.html;
 ```
 
-Routes: `/`, `/features`, `/about`, `/resources`, `/license`, `/oss`, and `/builds`. Unknown routes should respond with HTTP 404 and the exported `404.html` page.
+Languages: `/en` (English) and `/fa` (Persian, RTL). Both languages provide `/features`, `/about`, `/resources`, `/license`, `/oss`, and `/builds` under their language prefix. Existing unprefixed English URLs continue to work. Unknown routes should respond with HTTP 404 and the exported `404.html` page.
 
 ## Vercel bot protection
 

@@ -3,7 +3,7 @@ import { PageHeading } from "../sections";
 export const metadata = {
   title: "Open Source — Pers OS",
   description: "We ❤️ Open Source. Learn about the open-source projects behind Pers OS.",
-  alternates: { canonical: "/oss" }
+  alternates: { canonical: "/en/oss", languages: { en: "/en/oss", fa: "/fa/oss", "x-default": "/en/oss" } }
 };
 
 export default function OpenSourcePage() {
@@ -13,11 +13,11 @@ export default function OpenSourcePage() {
       <div className="cards resource-cards">
         <article><span aria-hidden="true">◇</span><h3>Arch Linux</h3><p>The foundation of Pers OS: a rolling-release distribution built around simplicity and flexibility.</p><a className="button secondary" href="https://archlinux.org/">Arch Linux ↗</a></article>
         <article><span aria-hidden="true">◫</span><h3>Linux kernel</h3><p>The open-source kernel powering the Linux ecosystem.</p><a className="button secondary" href="https://www.kernel.org/">Linux kernel ↗</a></article>
-        <article><span aria-hidden="true">›_</span><h3>Desktop communities</h3><p>We appreciate the many open-source desktop environments, window managers, and applications that give Linux users freedom of choice.</p><a className="button secondary" href="/features">Explore features</a></article>
+        <article><span aria-hidden="true">›_</span><h3>Desktop communities</h3><p>We appreciate the many open-source desktop environments, window managers, and applications that give Linux users freedom of choice.</p><a className="button secondary" href="/en/features">Explore features</a></article>
       </div>
       <div className="release oss-project">
         <div><p className="eyebrow">Pers OS Projects</p><h2>Built with community in mind.</h2><p>The website uses the MIT License. The Pers OS operating system repository is currently private; access to its source and builds is limited to authorized collaborators.</p></div>
-        <div className="actions"><a className="button primary" href="/license">MIT License</a><a className="button secondary" href="/builds">Builds</a></div>
+        <div className="actions"><a className="button primary" href="/en/license">MIT License</a><a className="button secondary" href="/en/builds">Builds</a></div>
       </div>
     </section>
   );

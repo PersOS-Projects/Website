@@ -300,3 +300,36 @@ img { max-width: 100%; }
 .home-feature-grid h3 { margin: .85rem 0 .4rem; font-size: 1.22rem; }
 .home-feature-grid p { color: var(--muted); font-size: .88rem; line-height: 1.7; }
 @media (max-width: 760px) { .home-feature-grid { grid-template-columns: 1fr; } }
+
+@font-face {
+  font-family: Vazirmatn;
+  src: url("/fonts/vazirmatn.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+.site-frame { min-height: 100vh; display: flex; flex-direction: column; flex: 1; }
+.site-frame main { flex: 1; }
+.language-switch { display: flex; align-items: center; gap: .2rem; padding: 3px; border: 1px solid var(--line); border-radius: 9px; flex: none; font-size: .73rem; font-weight: 700; }
+.language-switch a { padding: .42rem .55rem; border-radius: 6px; color: var(--muted); }
+.language-switch a[aria-current="true"] { color: #0e2d1d; background: var(--accent); }
+.language-switch a[lang="fa"] { font-family: Vazirmatn, sans-serif; }
+.header nav a[aria-current="page"] { color: var(--ink); background: #c1e9ff12; }
+.site-frame[lang="fa"] { font-family: Vazirmatn, system-ui, sans-serif; --display: Vazirmatn, system-ui, sans-serif; }
+.site-frame[lang="fa"] .brand { font-family: "Space Grotesk", Manrope, sans-serif; }
+.site-frame[lang="fa"] h1, .site-frame[lang="fa"] h2, .site-frame[lang="fa"] h3 { letter-spacing: 0; line-height: 1.4; }
+.site-frame[lang="fa"] .hero-copy h1 { font-size: clamp(2.6rem, 5vw, 5rem); line-height: 1.4; }
+.persian-title { animation: enter .85s var(--ease) both; }
+.persian-title em { color: var(--accent); font-style: normal; }
+.site-frame[lang="fa"] .eyebrow { font-family: Vazirmatn, sans-serif; letter-spacing: 0; }
+.site-frame[lang="fa"] .eyebrow > span { margin-right: 0; margin-left: .55rem; }
+.site-frame[lang="fa"] .art, .site-frame[lang="fa"] .license-text { direction: ltr; text-align: left; }
+.site-frame[lang="fa"] .workspace-visual img { border-left: 0; border-right: 1px solid var(--line); }
+.site-frame[lang="fa"] .cards article::after { right: auto; left: 1.55rem; }
+.site-frame[lang="fa"] .skip { left: auto; right: 12px; }
+.site-frame[lang="fa"] .oss-heart-phrase { white-space: normal; }
+@media (max-width: 760px) {
+  .language-switch { margin-inline: auto; }
+  .site-frame[lang="fa"] .workspace-visual img { border-right: 0; }
+  .site-frame[lang="fa"] .hero-copy h1 { font-size: clamp(2.4rem, 8vw, 3.8rem); }
+}
