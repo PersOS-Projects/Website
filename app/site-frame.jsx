@@ -46,11 +46,13 @@ export default function SiteFrame({ children }) {
         </div>
       </header>
       <main id="main">{children}</main>
+      <div className="shell footer-mascot-stage" aria-hidden="true">
+        <img className="footer-mascot" src="/images/footer-mascot.webp" width="900" height="300" alt="" loading="lazy" decoding="async" />
+      </div>
       <footer className="shell footer">
         <Brand />
         <div className="footer-links"><a href={prefix + "/license"}>{fa ? "مجوز MIT" : "MIT License"}</a></div>
       </footer>
-      <img className="corner-mascot" src="/images/pers-corner-mascot.webp" width="560" height="840" alt="" aria-hidden="true" decoding="async" />
     </div>
   );
 }

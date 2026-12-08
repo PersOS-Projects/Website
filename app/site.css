@@ -369,3 +369,33 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .oss-initiative-mark img { animation: none; }
 }
+
+/* The footer mascot rests on the footer edge within reserved page space. */
+.footer-mascot-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding-block-start: 2.5rem;
+  pointer-events: none;
+}
+.footer-mascot {
+  display: block;
+  width: min(100%, 480px);
+  height: auto;
+  user-select: none;
+  transform-origin: 75% 100%;
+  filter: drop-shadow(0 5px 12px #49c99422);
+  animation: footer-mascot-rest 5.5s ease-in-out infinite;
+}
+@keyframes footer-mascot-rest {
+  0%, 100% { transform: translateX(-3px) scaleY(1); }
+  50% { transform: translateX(3px) scaleY(1.015); }
+}
+@media (max-width: 760px) {
+  .footer-mascot-stage { padding-block-start: 1.5rem; }
+  .footer-mascot { width: min(100%, 340px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-mascot { animation: none; }
+}
