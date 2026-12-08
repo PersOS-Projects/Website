@@ -42,7 +42,7 @@ export default function Home() {
         <p className="eyebrow">Why Pers OS?</p>
         <h2 id="home-features-title">Your system. Your choice.</h2>
         <div className="home-feature-grid">
-          <article><span className="card-icon" aria-hidden="true"><img src="/icons/desktop.svg" width="24" height="24" alt="" /></span><h3>Desktop freedom</h3><p>Choose from multiple desktop experiences and shape your workspace around you.</p></article>
+          <article><span className="card-icon" aria-hidden="true"><img src="/icons/desktop.svg" width="24" height="24" alt="" /></span><h3>Desktop freedom</h3><p>Choose KDE Plasma, GNOME, Hyprland (Beta), XFCE, or COSMIC.</p></article>
           <article><span className="card-icon" aria-hidden="true"><img src="/icons/refresh.svg" width="24" height="24" alt="" /></span><h3>Rolling updates</h3><p>Built on Arch Linux, with packages that evolve continuously.</p></article>
           <article><span className="card-icon" aria-hidden="true"><img src="/icons/settings.svg" width="24" height="24" alt="" /></span><h3>Make it personal</h3><p>Use the Arch ecosystem to install the tools you need and customize your system.</p></article>
         </div>

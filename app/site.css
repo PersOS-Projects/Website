@@ -337,3 +337,15 @@ img { max-width: 100%; }
 /* Real SVG artwork replaces text glyphs, identical in LTR and RTL. */
 .card-icon { direction: ltr; flex: none; }
 .card-icon img { display: block; width: 23px; height: 23px; object-fit: contain; }
+
+.desktop-options { margin-block: 0 2rem; }
+.desktop-options h2 { font-size: clamp(1.65rem, 3.2vw, 2.6rem); margin-block-end: .6rem; }
+.desktop-option-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block-start: 1.15rem; }
+.desktop-option-panel { padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--line); border-radius: 15px; background: var(--glass); }
+.desktop-option-panel h3 { display: flex; align-items: center; gap: .65rem; }
+.desktop-option-panel ul { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.desktop-option-panel li { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: #bacdff0b; font-size: .9rem; }
+.desktop-beta { color: #ffce8b; background: #ffce8b15; border-radius: 4px; padding: .12rem .32rem; font-size: .72rem; }
+@media (max-width: 760px) {
+  .desktop-option-grid { grid-template-columns: 1fr; }
+}

@@ -45,7 +45,7 @@ export default function Home() {
         <p className="eyebrow">چرا پرس او‌اس؟</p>
         <h2 id="home-features-title">سیستم شما، انتخاب شما.</h2>
         <div className="home-feature-grid">
-          <article><span className="card-icon" aria-hidden="true"><img src="/icons/desktop.svg" width="24" height="24" alt="" /></span><h3>آزادی انتخاب میزکار</h3><p>از میان تجربه‌های مختلف میزکار انتخاب کنید و محیط کارتان را به سلیقهٔ خود بسازید.</p></article>
+          <article><span className="card-icon" aria-hidden="true"><img src="/icons/desktop.svg" width="24" height="24" alt="" /></span><h3>آزادی انتخاب میزکار</h3><p>از میان <bdi>KDE Plasma</bdi>، <bdi>GNOME</bdi>، <bdi>Hyprland</bdi> (بتا)، <bdi>XFCE</bdi> و <bdi>COSMIC</bdi> انتخاب کنید.</p></article>
           <article><span className="card-icon" aria-hidden="true"><img src="/icons/refresh.svg" width="24" height="24" alt="" /></span><h3>به‌روزرسانی غلتان</h3><p>بر پایهٔ آرچ لینوکس، با بسته‌هایی که به‌طور پیوسته به‌روز می‌شوند.</p></article>
           <article><span className="card-icon" aria-hidden="true"><img src="/icons/settings.svg" width="24" height="24" alt="" /></span><h3>شخصی‌سازی</h3><p>از اکوسیستم آرچ برای نصب ابزارهای دلخواه و شخصی‌سازی سیستم استفاده کنید.</p></article>
         </div>
