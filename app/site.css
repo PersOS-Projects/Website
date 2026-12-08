@@ -349,3 +349,23 @@ img { max-width: 100%; }
 @media (max-width: 760px) {
   .desktop-option-grid { grid-template-columns: 1fr; }
 }
+
+.oss-initiative-mark {
+  display: grid;
+  place-items: center;
+  padding-block: .85rem 1.25rem;
+}
+.oss-initiative-mark img {
+  display: block;
+  width: clamp(88px, 12vw, 144px);
+  height: auto;
+  filter: drop-shadow(0 8px 18px #3ca94a33);
+  animation: oss-initiative-float 5s ease-in-out infinite;
+}
+@keyframes oss-initiative-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oss-initiative-mark img { animation: none; }
+}
