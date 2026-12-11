@@ -1,11 +1,13 @@
 
+import LatestIsoDownload from "../latest-iso-download";
+
 export const metadata = {
   title: "لینوکس را از آن خود کن — Pers OS",
   description: "پرس او‌اس یک توزیع لینوکس بر پایه آرچ است.",
   alternates: { canonical: "/fa", languages: { en: "/en", fa: "/fa", "x-default": "/en" } }
 };
 
-const releaseUrl = process.env.NEXT_PUBLIC_PERSOS_RELEASE_URL;
+const releaseUrl = process.env.NEXT_PUBLIC_PERSOS_RELEASE_URL || "https://github.com/PersOS-Projects/Pers-OS/releases/latest";
 
 export default function Home() {
   return (
@@ -16,11 +18,11 @@ export default function Home() {
             <h1 id="hero-title" className="persian-title">لینوکس را <em>از آن خود کن.</em></h1>
             <p className="intro">پرس او‌اس بر پایهٔ آرچ لینوکس ساخته شده است؛ برای کسانی که می‌خواهند سیستم خود را بهتر بشناسند و آن را مطابق شیوهٔ کارشان شخصی‌سازی کنند.</p>
             <div className="actions">
-              {releaseUrl ? <a className="button primary" href={releaseUrl}>دانلود</a> : <button className="button primary download-disabled" disabled>دانلود</button>}
+              <LatestIsoDownload locale="fa" fallbackUrl={releaseUrl} />
               <a className="button secondary" href="/fa/features">ویژگی‌ها</a>
               <a className="button secondary" href="/fa/about">دربارهٔ پرس او‌اس</a>
             </div>
-            {!releaseUrl && <p className="download-note">هنوز نسخهٔ عمومی برای دانلود منتشر نشده است.</p>}
+            
           </div>
           <figure className="showcase">
             <div className="art" aria-hidden="true">

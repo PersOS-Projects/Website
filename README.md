@@ -16,7 +16,7 @@ bun run start
 
 Open http://localhost:3000. Internal links are root-relative, so the same site works on any host or port.
 
-Set `NEXT_PUBLIC_PERSOS_RELEASE_URL` to a public release or ISO URL before building to enable the single Download button on the homepage. If it is unset, the button is disabled.
+The homepage checks the public GitHub Actions API for the newest successful ISO build on the `main` branch of [PersOS-Projects/Pers-OS](https://github.com/PersOS-Projects/Pers-OS). Its Download button links directly to the single `.iso` Actions artifact, without the ZIP/parts reconstruction step. GitHub requires the visitor to be signed in to download Actions artifacts, and the artifact expires after 7 days. If no downloadable artifact is available or the API cannot be reached, the button opens the latest Releases page. Set `NEXT_PUBLIC_PERSOS_RELEASE_URL` at build time to override that fallback URL.
 
 ## Static deployment
 

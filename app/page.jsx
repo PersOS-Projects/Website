@@ -1,8 +1,9 @@
 import TypeTitle from "./type-title";
+import LatestIsoDownload from "./latest-iso-download";
 
 export const metadata = { alternates: { canonical: "/en", languages: { en: "/en", fa: "/fa", "x-default": "/en" } } };
 
-const releaseUrl = process.env.NEXT_PUBLIC_PERSOS_RELEASE_URL;
+const releaseUrl = process.env.NEXT_PUBLIC_PERSOS_RELEASE_URL || "https://github.com/PersOS-Projects/Pers-OS/releases/latest";
 
 export default function Home() {
   return (
@@ -13,11 +14,11 @@ export default function Home() {
             <TypeTitle />
             <p className="intro">Pers OS is built on Arch Linux for people who want to understand their system and shape it around the way they work.</p>
             <div className="actions">
-              {releaseUrl ? <a className="button primary" href={releaseUrl}>Download</a> : <button className="button primary download-disabled" disabled>Download</button>}
+              <LatestIsoDownload locale="en" fallbackUrl={releaseUrl} />
               <a className="button secondary" href="/en/features">Explore features</a>
               <a className="button secondary" href="/en/about">About Pers OS</a>
             </div>
-            {!releaseUrl && <p className="download-note">No public release available yet.</p>}
+            
           </div>
           <figure className="showcase">
             <div className="art" aria-hidden="true">
